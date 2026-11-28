@@ -40,7 +40,7 @@ for _variant in "${_variants[@]}"; do
 	pkgname+=(kvmd-platform-$_platform-$_board)
 done
 pkgbase=kvmd
-pkgver=4.238
+pkgver=4.239
 pkgrel=1
 pkgdesc="The main PiKVM daemon"
 url="https://github.com/pikvm/kvmd"
@@ -53,7 +53,7 @@ depends=(
 	python-aiohttp
 	python-aiofiles
 	python-async-lru
-	python-passlib
+	"python-passlib>=1.9.5-1"
 	python-bcrypt
 	python-pyotp
 	python-qrcode
