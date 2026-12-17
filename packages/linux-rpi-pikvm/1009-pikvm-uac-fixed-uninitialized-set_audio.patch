@@ -1,17 +1,17 @@
-From 1cfc220a3d982f3703f0e43e66807c560f000596 Mon Sep 17 00:00:00 2001
+From 3f37684e1aaa92e77af7ab30a25fb62d84ef9a3d Mon Sep 17 00:00:00 2001
 From: Maxim Devaev <mdevaev@gmail.com>
 Date: Sat, 1 Nov 2025 23:06:56 +0200
-Subject: [PATCH 1201/1202] pikvm: uac: fixed uninitialized set_audio()
+Subject: [PATCH 1009/1018] pikvm: uac: fixed uninitialized set_audio()
 
 ---
  drivers/usb/gadget/function/u_audio.c | 7 +++++--
  1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/usb/gadget/function/u_audio.c b/drivers/usb/gadget/function/u_audio.c
-index ca8dbec65f73..8fca93f37e61 100644
+index 75a4ce406c2a..5407c7e1cb2d 100644
 --- a/drivers/usb/gadget/function/u_audio.c
 +++ b/drivers/usb/gadget/function/u_audio.c
-@@ -786,8 +786,11 @@ void u_audio_suspend(struct g_audio *audio_dev)
+@@ -792,8 +792,11 @@ void u_audio_suspend(struct g_audio *audio_dev)
  {
  	struct snd_uac_chip *uac = audio_dev->uac;
  
@@ -26,5 +26,5 @@ index ca8dbec65f73..8fca93f37e61 100644
  EXPORT_SYMBOL_GPL(u_audio_suspend);
  
 -- 
-2.55.0
+2.56.1
 

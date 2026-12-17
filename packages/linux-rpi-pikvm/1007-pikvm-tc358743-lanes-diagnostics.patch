@@ -1,7 +1,7 @@
-From bfd541fe6d03dc9fc4d5d3e9a1bf87c4d9c4da89 Mon Sep 17 00:00:00 2001
+From f7aeddef3d93124a36ee2fe1a60bdb0e22222f23 Mon Sep 17 00:00:00 2001
 From: Maxim Devaev <mdevaev@gmail.com>
 Date: Sat, 1 Nov 2025 16:43:32 +0200
-Subject: [PATCH 1501/1502] pikvm: tc358743: lanes diagnostics
+Subject: [PATCH 1007/1018] pikvm: tc358743: lanes diagnostics
 
 ---
  drivers/media/i2c/tc358743.c | 35 +++++++++++++++++++++++++++++++++++
@@ -9,7 +9,7 @@ Subject: [PATCH 1501/1502] pikvm: tc358743: lanes diagnostics
  2 files changed, 37 insertions(+)
 
 diff --git a/drivers/media/i2c/tc358743.c b/drivers/media/i2c/tc358743.c
-index fb799a45398c..7e1b413899ec 100644
+index 86666f4c2eff..5ff0932a8fc7 100644
 --- a/drivers/media/i2c/tc358743.c
 +++ b/drivers/media/i2c/tc358743.c
 @@ -81,6 +81,7 @@ struct tc358743_state {
@@ -28,7 +28,7 @@ index fb799a45398c..7e1b413899ec 100644
  	u8 csi_lanes_in_use;
  
  	struct gpio_desc *reset_gpio;
-@@ -1320,6 +1322,8 @@ static int tc358743_log_status(struct v4l2_subdev *sd)
+@@ -1321,6 +1323,8 @@ static int tc358743_log_status(struct v4l2_subdev *sd)
  			true);
  
  	v4l2_info(sd, "-----CSI-TX status-----\n");
@@ -37,7 +37,7 @@ index fb799a45398c..7e1b413899ec 100644
  	v4l2_info(sd, "Lanes needed: %d\n",
  			tc358743_num_csi_lanes_needed(sd));
  	v4l2_info(sd, "Lanes in use: %d\n",
-@@ -1920,6 +1924,32 @@ static const struct v4l2_ctrl_config tc358743_ctrl_audio_present = {
+@@ -1921,6 +1925,32 @@ static const struct v4l2_ctrl_config tc358743_ctrl_audio_present = {
  	.flags = V4L2_CTRL_FLAG_READ_ONLY,
  };
  
@@ -70,7 +70,7 @@ index fb799a45398c..7e1b413899ec 100644
  /* --------------- PROBE / REMOVE --------------- */
  
  #ifdef CONFIG_OF
-@@ -1972,6 +2002,8 @@ static int tc358743_probe_of(struct tc358743_state *state)
+@@ -1973,6 +2003,8 @@ static int tc358743_probe_of(struct tc358743_state *state)
  		goto free_endpoint;
  	}
  
@@ -79,7 +79,7 @@ index fb799a45398c..7e1b413899ec 100644
  	state->bus = endpoint.bus.mipi_csi2;
  
  	ret = clk_prepare_enable(refclk);
-@@ -2155,6 +2187,9 @@ static int tc358743_probe(struct i2c_client *client)
+@@ -2156,6 +2188,9 @@ static int tc358743_probe(struct i2c_client *client)
  	state->audio_present_ctrl = v4l2_ctrl_new_custom(&state->hdl,
  			&tc358743_ctrl_audio_present, NULL);
  
@@ -102,5 +102,5 @@ index b343650c2948..0867ff624eac 100644
  
  #endif
 -- 
-2.55.0
+2.56.1
 

@@ -1,14 +1,14 @@
-From 54895ab313e86e26a68d099c3619113296df65e8 Mon Sep 17 00:00:00 2001
+From e7a5d58fd578188288fde8c279fc14263c9a706e Mon Sep 17 00:00:00 2001
 From: Maxim Devaev <mdevaev@gmail.com>
 Date: Sat, 1 Nov 2025 16:35:23 +0200
-Subject: [PATCH 1502/1502] pikvm: tc358743: better lanes calculation
+Subject: [PATCH 1008/1018] pikvm: tc358743: better lanes calculation
 
 ---
  drivers/media/i2c/tc358743.c | 13 +++++++++++--
  1 file changed, 11 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/media/i2c/tc358743.c b/drivers/media/i2c/tc358743.c
-index 7e1b413899ec..5b220effcb9f 100644
+index 5ff0932a8fc7..025809e27480 100644
 --- a/drivers/media/i2c/tc358743.c
 +++ b/drivers/media/i2c/tc358743.c
 @@ -700,10 +700,19 @@ static unsigned tc358743_num_csi_lanes_needed(struct v4l2_subdev *sd)
@@ -34,5 +34,5 @@ index 7e1b413899ec..5b220effcb9f 100644
  
  static void tc358743_set_csi(struct v4l2_subdev *sd)
 -- 
-2.55.0
+2.56.1
 

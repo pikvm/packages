@@ -1,14 +1,14 @@
-From b4555218785b0115f9269b8fa05d24afeb447b65 Mon Sep 17 00:00:00 2001
+From bd9c8df4f50d35e83aa02f93c971d206ea585168 Mon Sep 17 00:00:00 2001
 From: Maxim Devaev <mdevaev@gmail.com>
 Date: Sat, 1 Nov 2025 16:53:30 +0200
-Subject: [PATCH 1202/1202] pikvm: uac: remove string ids
+Subject: [PATCH 1010/1018] pikvm: uac: remove string ids
 
 ---
  drivers/usb/gadget/function/f_uac2.c | 10 ++++++++++
  1 file changed, 10 insertions(+)
 
 diff --git a/drivers/usb/gadget/function/f_uac2.c b/drivers/usb/gadget/function/f_uac2.c
-index 9b324821c93b..5143a6a40967 100644
+index e45db4444c49..d28f6e6b3c5a 100644
 --- a/drivers/usb/gadget/function/f_uac2.c
 +++ b/drivers/usb/gadget/function/f_uac2.c
 @@ -89,6 +89,7 @@ static int afunc_notify(struct g_audio *agdev, int unit_id, int cs);
@@ -85,5 +85,5 @@ index 9b324821c93b..5143a6a40967 100644
  
  	/* Initialize the configurable parameters */
 -- 
-2.55.0
+2.56.1
 

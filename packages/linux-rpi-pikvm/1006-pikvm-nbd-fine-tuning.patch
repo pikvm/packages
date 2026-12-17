@@ -1,7 +1,7 @@
-From 75ec23bc697bef1c0068c3a1fd196f9b6122734f Mon Sep 17 00:00:00 2001
+From e6c9840ec9ee9bdbcd5b2bb6330eeb3953d6a8e7 Mon Sep 17 00:00:00 2001
 From: Maxim Devaev <mdevaev@gmail.com>
 Date: Sun, 18 Jan 2026 06:19:56 +0200
-Subject: [PATCH] pikvm: nbd: fine tuning
+Subject: [PATCH 1006/1018] pikvm: nbd: fine tuning
 
 * Removed CAP_SYS_ADMIN requirement for ioctl().
 * Set BLKROSET automatically with NBD_FLAG_READ_ONLY.
@@ -105,5 +105,5 @@ index 958bd115a341..7fceacb03cc0 100644
  		goto out_free_work;
  
 -- 
-2.55.0
+2.56.1
 

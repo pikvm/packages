@@ -1,7 +1,7 @@
-From 079637560172b3f0544800ba1539b53123df84e8 Mon Sep 17 00:00:00 2001
+From 42efd698337d9ecb73d7ba847d73acf83719ec31 Mon Sep 17 00:00:00 2001
 From: Maxim Devaev <mdevaev@gmail.com>
 Date: Sat, 1 Nov 2025 18:05:12 +0200
-Subject: [PATCH 1603/1603] dt-overlays: input: touchscreen: add hynitron
+Subject: [PATCH 1002/1018] dt-overlays: input: touchscreen: add hynitron
  cst816s
 
 ---
@@ -51,5 +51,5 @@ index 000000000000..7b287153b428
 +	};
 +};
 -- 
-2.55.0
+2.56.1
 

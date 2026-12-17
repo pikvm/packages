@@ -5,11 +5,11 @@
 # Contributer: Jan Alexander Steffens (heftig) <heftig@archlinux.org>
 
 pkgbase=linux-rpi
-_commit=ab4372076bb840600e522ae776887ae2bc488fa6
+_commit=fefecb86ee4660ce19924b2d36c61c8e5a9e883e
 _srcname=linux-${_commit}
 _kernelname=${pkgbase#linux}
 _regen=
-pkgver=6.12.116
+pkgver=6.12.122
 pkgrel=1
 pkgdesc='Linux'
 url="https://github.com/raspberrypi/linux"
@@ -30,28 +30,27 @@ source=("linux-$pkgver-${_commit:0:10}.tar.gz::https://github.com/raspberrypi/li
         0001-Make-proc-cpuinfo-consistent-on-arm64-and-arm.patch
         linux.preset
         archarm.diffconfig
-        1001-pikvm-hid-clean-set_report_buf-on-hidg-disabling.patch
-        1002-pikvm-hid-remote-wakeup-support.patch
-        1003-pikvm-gadget-hid-Remove-string-IDs.patch
-        1004-pikvm-gadget-hid-Revert-usb-gadget-f_hid-Fix-zero-le.patch
-        1101-pikvm-msd-inquiry-for-flash-and-cdrom.patch
-        1102-pikvm-msd-dvd-support.patch
-        1103-pikvm-gadget-msd-Remove-string-IDs.patch
-        1201-pikvm-uac-fixed-uninitialized-set_audio.patch
-        1202-pikvm-uac-remove-string-ids.patch
-        1301-pikvm-gadget-uvc-handle-ISOC-IN-missed-window-feedba.patch
-        1302-pikvm-gadget-uvc-Stop-UVC-video-on-disconnect.patch
-        1303-pikvm-gadget-uvc-Fixed-kernel-crash-on-closing-dev-v.patch
-        1304-pikvm-gadget-uvc-Remove-string-IDs.patch
-        1401-pikvm-nbd-fine-tuning.patch
-        1501-pikvm-tc358743-lanes-diagnostics.patch
-        1502-pikvm-tc358743-better-lanes-calculation.patch
-        1601-dt-bindings-input-touchscreen-add-hynitron-cst816x-s.patch
-        1602-input-add-hynitron-cst816x-series.patch
-        1603-dt-overlays-input-touchscreen-add-hynitron-cst816s.patch
+        1000-dt-bindings-input-touchscreen-add-hynitron-cst816x-s.patch
+        1001-input-add-hynitron-cst816x-series.patch
+        1002-dt-overlays-input-touchscreen-add-hynitron-cst816s.patch
+        1003-pikvm-msd-inquiry-for-flash-and-cdrom.patch
+        1004-pikvm-msd-dvd-support.patch
+        1005-pikvm-gadget-msd-Remove-string-IDs.patch
+        1006-pikvm-nbd-fine-tuning.patch
+        1007-pikvm-tc358743-lanes-diagnostics.patch
+        1008-pikvm-tc358743-better-lanes-calculation.patch
+        1009-pikvm-uac-fixed-uninitialized-set_audio.patch
+        1010-pikvm-uac-remove-string-ids.patch
+        1011-pikvm-gadget-uvc-handle-ISOC-IN-missed-window-feedba.patch
+        1012-pikvm-gadget-uvc-Stop-UVC-video-on-disconnect.patch
+        1013-pikvm-gadget-uvc-Fixed-kernel-crash-on-closing-dev-v.patch
+        1014-pikvm-gadget-uvc-Remove-string-IDs.patch
+        1015-pikvm-hid-clean-set_report_buf-on-hidg-disabling.patch
+        1016-pikvm-hid-remote-wakeup-support.patch
+        1017-pikvm-gadget-hid-Remove-string-IDs.patch
+        1018-pikvm-gadget-hid-Revert-usb-gadget-f_hid-Fix-zero-le.patch
 )
-md5sums=(SKIP SKIP SKIP SKIP SKIP SKIP SKIP
-         SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP SKIP)
+md5sums=("${source[@]/*/SKIP}")
 md5sums_armv7h=(SKIP)
 md5sums_aarch64=(SKIP)
 

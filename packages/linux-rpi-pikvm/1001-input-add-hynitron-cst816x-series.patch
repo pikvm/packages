@@ -1,7 +1,7 @@
-From 6016ea2f66559e0f2807ede72a470647b8f258e0 Mon Sep 17 00:00:00 2001
+From be9e88181de50dc4669c1889a60d95c53fcd2b78 Mon Sep 17 00:00:00 2001
 From: Oleh Kuzhylnyi <kuzhylol@gmail.com>
 Date: Sun, 21 Sep 2025 14:59:39 +0200
-Subject: [PATCH 1602/1603] input: add hynitron cst816x series
+Subject: [PATCH 1001/1018] input: add hynitron cst816x series
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -306,5 +306,5 @@ index 000000000000..0de9bb6a6ef5
 +MODULE_DESCRIPTION("Hynitron CST816x Series Touchscreen Driver");
 +MODULE_LICENSE("GPL");
 -- 
-2.55.0
+2.56.1
 

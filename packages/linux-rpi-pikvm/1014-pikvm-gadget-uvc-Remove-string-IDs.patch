@@ -1,14 +1,14 @@
-From e5ef6816255ff78858aedd5f6a53ce4e38cf0513 Mon Sep 17 00:00:00 2001
+From 55a53a2831d4f34321a174db1facfa64d0c0e2d2 Mon Sep 17 00:00:00 2001
 From: Maxim Devaev <mdevaev@gmail.com>
 Date: Fri, 28 Aug 2026 16:49:44 +0300
-Subject: [PATCH 1304/1304] pikvm: gadget: uvc: Remove string IDs
+Subject: [PATCH 1014/1018] pikvm: gadget: uvc: Remove string IDs
 
 ---
  drivers/usb/gadget/function/f_uvc.c | 6 ++++++
  1 file changed, 6 insertions(+)
 
 diff --git a/drivers/usb/gadget/function/f_uvc.c b/drivers/usb/gadget/function/f_uvc.c
-index 2aa5bc09df87..3d318a6ab868 100644
+index c9312874ccbe..3a114ea5cc55 100644
 --- a/drivers/usb/gadget/function/f_uvc.c
 +++ b/drivers/usb/gadget/function/f_uvc.c
 @@ -39,6 +39,7 @@ MODULE_PARM_DESC(trace, "Trace level bitmask");
@@ -54,5 +54,5 @@ index 2aa5bc09df87..3d318a6ab868 100644
  	/* Allocate interface IDs. */
  	if ((ret = usb_interface_id(c, f)) < 0)
 -- 
-2.55.0
+2.56.1
 

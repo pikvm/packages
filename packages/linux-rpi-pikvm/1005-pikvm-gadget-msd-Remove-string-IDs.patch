@@ -1,7 +1,7 @@
-From f3ccb30cdd87721a190c8f29b5472fbb553acd48 Mon Sep 17 00:00:00 2001
+From dfc0ed39101ccf5072a211f668a08b65778663e5 Mon Sep 17 00:00:00 2001
 From: Maxim Devaev <mdevaev@gmail.com>
 Date: Fri, 28 Aug 2026 18:39:00 +0300
-Subject: [PATCH 1103/1103] pikvm: gadget: msd: Remove string IDs
+Subject: [PATCH 1005/1018] pikvm: gadget: msd: Remove string IDs
 
 ---
  drivers/usb/gadget/function/f_mass_storage.c | 6 ++++++
@@ -9,7 +9,7 @@ Subject: [PATCH 1103/1103] pikvm: gadget: msd: Remove string IDs
  2 files changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/usb/gadget/function/f_mass_storage.c b/drivers/usb/gadget/function/f_mass_storage.c
-index 35915b85a345..2e7fb82db2ad 100644
+index 31722b28468d..5a7b0911cc94 100644
 --- a/drivers/usb/gadget/function/f_mass_storage.c
 +++ b/drivers/usb/gadget/function/f_mass_storage.c
 @@ -205,11 +205,14 @@
@@ -35,7 +35,7 @@ index 35915b85a345..2e7fb82db2ad 100644
  
  /*-------------------------------------------------------------------------*/
  
-@@ -3191,12 +3195,14 @@ int fsg_common_set_cdev(struct fsg_common *common,
+@@ -3200,12 +3204,14 @@ int fsg_common_set_cdev(struct fsg_common *common,
  	common->ep0req = cdev->req;
  	common->cdev = cdev;
  
@@ -51,7 +51,7 @@ index 35915b85a345..2e7fb82db2ad 100644
  	/*
  	 * Some peripheral controllers are known not to be able to
 diff --git a/drivers/usb/gadget/function/storage_common.c b/drivers/usb/gadget/function/storage_common.c
-index 82740405d5a0..de9558eca5a6 100644
+index ee9fc1b734da..d17d42046040 100644
 --- a/drivers/usb/gadget/function/storage_common.c
 +++ b/drivers/usb/gadget/function/storage_common.c
 @@ -38,7 +38,7 @@ struct usb_interface_descriptor fsg_intf_desc = {
@@ -64,5 +64,5 @@ index 82740405d5a0..de9558eca5a6 100644
  EXPORT_SYMBOL_GPL(fsg_intf_desc);
  
 -- 
-2.55.0
+2.56.1
 

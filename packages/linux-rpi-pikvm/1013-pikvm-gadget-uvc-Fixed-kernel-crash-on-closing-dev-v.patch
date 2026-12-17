@@ -1,7 +1,7 @@
-From fcb89c1148b40c0e9607c1bdb5983b5fbadb057a Mon Sep 17 00:00:00 2001
+From 3595412bb0dc78f4936ca672478492b082496e97 Mon Sep 17 00:00:00 2001
 From: Maxim Devaev <mdevaev@gmail.com>
 Date: Sat, 4 Jul 2026 05:05:32 +0300
-Subject: [PATCH 1303/1304] pikvm: gadget: uvc: Fixed kernel crash on closing
+Subject: [PATCH 1013/1018] pikvm: gadget: uvc: Fixed kernel crash on closing
  /dev/videoN
 
 If uvc_v4l2_streamoff() (via ioctl VIDIOC_STREAMOFF) was not called
@@ -28,5 +28,5 @@ index 624215508ed6..f6e4d9fef166 100644
  	scoped_guard(mutex, &uvc->lock)
  		uvc->func_connected = false;
 -- 
-2.55.0
+2.56.1
 

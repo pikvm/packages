@@ -1,7 +1,7 @@
-From b0a459f38eddf4e222c4261e107f476ebd2f278e Mon Sep 17 00:00:00 2001
+From a1def0b0428907e008834c4127364834a568cb7a Mon Sep 17 00:00:00 2001
 From: Oleh Kuzhylnyi <kuzhylol@gmail.com>
 Date: Sun, 21 Sep 2025 14:59:38 +0200
-Subject: [PATCH 1601/1603] dt-bindings: input: touchscreen: add hynitron
+Subject: [PATCH 1000/1018] dt-bindings: input: touchscreen: add hynitron
  cst816x series
 
 Add documentation for Hynitron CST816x series touchscreen bindings.
@@ -85,5 +85,5 @@ index 000000000000..72d4da636881
 +
 +...
 -- 
-2.55.0
+2.56.1
 
