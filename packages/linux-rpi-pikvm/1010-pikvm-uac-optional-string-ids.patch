@@ -1,0 +1,200 @@
+From 66809e3426f8ee0fc82936e3102131c4ef64739a Mon Sep 17 00:00:00 2001
+From: zingodev97 <335610339+zingodev97@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 09:09:19 +0000
+Subject: [PATCH 1010/1018] pikvm: uac: optional string ids
+
+All the *_name attributes are empty by default, so the function has
+no string IDs unless a name is set via configfs. A string is attached
+only when its name is not empty.
+
+The streaming interfaces have no own names anymore, they use
+function_name.
+---
+ drivers/usb/gadget/function/f_uac2.c | 136 ++++++++++++++++-----------
+ 1 file changed, 83 insertions(+), 53 deletions(-)
+
+diff --git a/drivers/usb/gadget/function/f_uac2.c b/drivers/usb/gadget/function/f_uac2.c
+index e45db4444c49..d08f1155325a 100644
+--- a/drivers/usb/gadget/function/f_uac2.c
++++ b/drivers/usb/gadget/function/f_uac2.c
+@@ -131,6 +131,68 @@ static struct usb_gadget_strings *fn_strings[] = {
+ 	NULL,
+ };
+ 
++/*
++ * PiKVM: all string descriptors of the function are optional.
++ * A string is attached only if its name is not empty, and by default all the
++ * names are empty, so the function has no string IDs at all unless userspace
++ * sets some names via configfs.
++ */
++static int afunc_attach_strings(struct usb_composite_dev *cdev,
++				struct f_uac2_opts *opts, u8 *ids)
++{
++	const char *names[NUM_STR_DESCRIPTORS] = {
++		[STR_ASSOC] = opts->function_name,
++		[STR_IF_CTRL] = opts->if_ctrl_name,
++		[STR_CLKSRC_IN] = opts->clksrc_in_name,
++		[STR_CLKSRC_OUT] = opts->clksrc_out_name,
++		[STR_USB_IT] = opts->c_it_name,
++		[STR_USB_IT_CH] = opts->c_it_ch_name,
++		[STR_IO_IT] = opts->p_it_name,
++		[STR_IO_IT_CH] = opts->p_it_ch_name,
++		[STR_USB_OT] = opts->p_ot_name,
++		[STR_IO_OT] = opts->c_ot_name,
++		[STR_FU_IN] = opts->p_fu_vol_name,
++		[STR_FU_OUT] = opts->c_fu_vol_name,
++	};
++	int slots[NUM_STR_DESCRIPTORS];
++	struct usb_string *us;
++	int count = 0;
++	int i;
++
++	memset(ids, 0, NUM_STR_DESCRIPTORS);
++	memset(strings_fn, 0, sizeof(strings_fn));
++
++	for (i = 0; i < NUM_STR_DESCRIPTORS; i++) {
++		slots[i] = -1;
++		if (names[i] && names[i][0] != '\0') {
++			strings_fn[count].s = names[i];
++			slots[i] = count++;
++		}
++	}
++
++	if (count > 0) {
++		us = usb_gstrings_attach(cdev, fn_strings, count);
++		if (IS_ERR(us))
++			return PTR_ERR(us);
++
++		for (i = 0; i < NUM_STR_DESCRIPTORS; i++) {
++			if (slots[i] >= 0)
++				ids[i] = us[slots[i]].id;
++		}
++	}
++
++	/*
++	 * The streaming interfaces have no names of their own ("Capture Active",
++	 * etc. are gone), they share the string of the function. Some hosts take
++	 * the name of the audio device from these interfaces.
++	 */
++	// ids[STR_AS_OUT_ALT0] = ids[STR_ASSOC];
++	// ids[STR_AS_OUT_ALT1] = ids[STR_ASSOC];
++	// ids[STR_AS_IN_ALT0] = ids[STR_ASSOC];
++	// ids[STR_AS_IN_ALT1] = ids[STR_ASSOC];
++	return 0;
++}
++
+ static struct usb_interface_assoc_descriptor iad_desc = {
+ 	.bLength = sizeof iad_desc,
+ 	.bDescriptorType = USB_DT_INTERFACE_ASSOCIATION,
+@@ -1028,35 +1090,16 @@ afunc_bind(struct usb_configuration *cfg, struct usb_function *fn)
+ 	struct usb_gadget *gadget = cdev->gadget;
+ 	struct device *dev = &gadget->dev;
+ 	struct f_uac2_opts *uac2_opts = g_audio_to_uac2_opts(agdev);
+-	struct usb_string *us;
++	u8 str_ids[NUM_STR_DESCRIPTORS];
+ 	int ret;
+ 
+ 	ret = afunc_validate_opts(agdev, dev);
+ 	if (ret)
+ 		return ret;
+ 
+-	strings_fn[STR_ASSOC].s = uac2_opts->function_name;
+-	strings_fn[STR_IF_CTRL].s = uac2_opts->if_ctrl_name;
+-	strings_fn[STR_CLKSRC_IN].s = uac2_opts->clksrc_in_name;
+-	strings_fn[STR_CLKSRC_OUT].s = uac2_opts->clksrc_out_name;
+-
+-	strings_fn[STR_USB_IT].s = uac2_opts->c_it_name;
+-	strings_fn[STR_USB_IT_CH].s = uac2_opts->c_it_ch_name;
+-	strings_fn[STR_IO_OT].s = uac2_opts->c_ot_name;
+-	strings_fn[STR_FU_OUT].s = uac2_opts->c_fu_vol_name;
+-	strings_fn[STR_AS_OUT_ALT0].s = "Playback Inactive";
+-	strings_fn[STR_AS_OUT_ALT1].s = "Playback Active";
+-
+-	strings_fn[STR_IO_IT].s = uac2_opts->p_it_name;
+-	strings_fn[STR_IO_IT_CH].s = uac2_opts->p_it_ch_name;
+-	strings_fn[STR_USB_OT].s = uac2_opts->p_ot_name;
+-	strings_fn[STR_FU_IN].s = uac2_opts->p_fu_vol_name;
+-	strings_fn[STR_AS_IN_ALT0].s = "Capture Inactive";
+-	strings_fn[STR_AS_IN_ALT1].s = "Capture Active";
+-
+-	us = usb_gstrings_attach(cdev, fn_strings, ARRAY_SIZE(strings_fn));
+-	if (IS_ERR(us))
+-		return PTR_ERR(us);
++	ret = afunc_attach_strings(cdev, uac2_opts, str_ids);
++	if (ret)
++		return ret;
+ 
+ 	if (FUOUT_EN(uac2_opts)) {
+ 		out_feature_unit_desc = build_fu_desc(uac2_opts->c_chmask);
+@@ -1071,30 +1114,30 @@ afunc_bind(struct usb_configuration *cfg, struct usb_function *fn)
+ 		}
+ 	}
+ 
+-	iad_desc.iFunction = us[STR_ASSOC].id;
+-	std_ac_if_desc.iInterface = us[STR_IF_CTRL].id;
+-	in_clk_src_desc.iClockSource = us[STR_CLKSRC_IN].id;
+-	out_clk_src_desc.iClockSource = us[STR_CLKSRC_OUT].id;
+-	usb_out_it_desc.iTerminal = us[STR_USB_IT].id;
+-	usb_out_it_desc.iChannelNames = us[STR_USB_IT_CH].id;
+-	io_in_it_desc.iTerminal = us[STR_IO_IT].id;
+-	io_in_it_desc.iChannelNames = us[STR_IO_IT_CH].id;
+-	usb_in_ot_desc.iTerminal = us[STR_USB_OT].id;
+-	io_out_ot_desc.iTerminal = us[STR_IO_OT].id;
+-	std_as_out_if0_desc.iInterface = us[STR_AS_OUT_ALT0].id;
+-	std_as_out_if1_desc.iInterface = us[STR_AS_OUT_ALT1].id;
+-	std_as_in_if0_desc.iInterface = us[STR_AS_IN_ALT0].id;
+-	std_as_in_if1_desc.iInterface = us[STR_AS_IN_ALT1].id;
++	iad_desc.iFunction = str_ids[STR_ASSOC];
++	std_ac_if_desc.iInterface = str_ids[STR_IF_CTRL];
++	in_clk_src_desc.iClockSource = str_ids[STR_CLKSRC_IN];
++	out_clk_src_desc.iClockSource = str_ids[STR_CLKSRC_OUT];
++	usb_out_it_desc.iTerminal = str_ids[STR_USB_IT];
++	usb_out_it_desc.iChannelNames = str_ids[STR_USB_IT_CH];
++	io_in_it_desc.iTerminal = str_ids[STR_IO_IT];
++	io_in_it_desc.iChannelNames = str_ids[STR_IO_IT_CH];
++	usb_in_ot_desc.iTerminal = str_ids[STR_USB_OT];
++	io_out_ot_desc.iTerminal = str_ids[STR_IO_OT];
++	std_as_out_if0_desc.iInterface = str_ids[STR_AS_OUT_ALT0];
++	std_as_out_if1_desc.iInterface = str_ids[STR_AS_OUT_ALT1];
++	std_as_in_if0_desc.iInterface = str_ids[STR_AS_IN_ALT0];
++	std_as_in_if1_desc.iInterface = str_ids[STR_AS_IN_ALT1];
+ 
+ 	if (FUOUT_EN(uac2_opts)) {
+ 		u8 *i_feature = (u8 *)out_feature_unit_desc +
+ 				out_feature_unit_desc->bLength - 1;
+-		*i_feature = us[STR_FU_OUT].id;
++		*i_feature = str_ids[STR_FU_OUT];
+ 	}
+ 	if (FUIN_EN(uac2_opts)) {
+ 		u8 *i_feature = (u8 *)in_feature_unit_desc +
+ 				in_feature_unit_desc->bLength - 1;
+-		*i_feature = us[STR_FU_IN].id;
++		*i_feature = str_ids[STR_FU_IN];
+ 	}
+ 
+ 
+@@ -2229,20 +2272,7 @@ static struct usb_function_instance *afunc_alloc_inst(void)
+ 	opts->req_number = UAC2_DEF_REQ_NUM;
+ 	opts->fb_max = FBACK_FAST_MAX;
+ 
+-	scnprintf(opts->function_name, sizeof(opts->function_name), "Source/Sink");
+-	scnprintf(opts->if_ctrl_name, sizeof(opts->if_ctrl_name), "Topology Control");
+-	scnprintf(opts->clksrc_in_name, sizeof(opts->clksrc_in_name), "Input Clock");
+-	scnprintf(opts->clksrc_out_name, sizeof(opts->clksrc_out_name), "Output Clock");
+-
+-	scnprintf(opts->p_it_name, sizeof(opts->p_it_name), "USBD Out");
+-	scnprintf(opts->p_it_ch_name, sizeof(opts->p_it_ch_name), "Capture Channels");
+-	scnprintf(opts->p_ot_name, sizeof(opts->p_ot_name), "USBH In");
+-	scnprintf(opts->p_fu_vol_name, sizeof(opts->p_fu_vol_name), "Capture Volume");
+-
+-	scnprintf(opts->c_it_name, sizeof(opts->c_it_name), "USBH Out");
+-	scnprintf(opts->c_it_ch_name, sizeof(opts->c_it_ch_name), "Playback Channels");
+-	scnprintf(opts->c_ot_name, sizeof(opts->c_ot_name), "USBD In");
+-	scnprintf(opts->c_fu_vol_name, sizeof(opts->c_fu_vol_name), "Playback Volume");
++	/* PiKVM: no default names, so there are no string IDs by default */
+ 
+ 	opts->p_terminal_type = UAC2_DEF_P_TERM_TYPE;
+ 	opts->c_terminal_type = UAC2_DEF_C_TERM_TYPE;
+-- 
+2.56.1
+
