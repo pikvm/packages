@@ -40,7 +40,7 @@ source=("linux-$pkgver-${_commit:0:10}.tar.gz::https://github.com/raspberrypi/li
         1007-pikvm-tc358743-lanes-diagnostics.patch
         1008-pikvm-tc358743-better-lanes-calculation.patch
         1009-pikvm-uac-fixed-uninitialized-set_audio.patch
-        1010-pikvm-uac-remove-string-ids.patch
+        1010-pikvm-uac-optional-string-ids.patch
         1011-pikvm-gadget-uvc-handle-ISOC-IN-missed-window-feedba.patch
         1012-pikvm-gadget-uvc-Stop-UVC-video-on-disconnect.patch
         1013-pikvm-gadget-uvc-Fixed-kernel-crash-on-closing-dev-v.patch
