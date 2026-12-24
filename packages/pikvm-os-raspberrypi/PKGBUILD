@@ -1,5 +1,5 @@
 pkgname=pikvm-os-raspberrypi
-pkgver=0.12
+pkgver=0.13
 pkgrel=1
 pkgdesc="PiKVM OS Metapackage"
 url="https://pikvm.org"
@@ -10,7 +10,7 @@ depends=(
 	linux-firmware-pikvm
 	firmware-raspberrypi-pikvm
 	raspberrypi-bootloader-pikvm
-	linux-rpi-pikvm
+	"linux-rpi-pikvm>=6.12.123"
 	linux-rpi-headers-pikvm
 	raspberrypi-utils
 	pikvm-os-updater
