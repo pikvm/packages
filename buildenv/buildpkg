@@ -129,8 +129,8 @@ def _install_deps(deps: set[str]) -> None:
     _say("Installing dependencies ...")
     # https://unix.stackexchange.com/questions/274727/how-to-force-pacman-to-answer-yes-to-all-questions
     # https://bugs.archlinux.org/task/48835
-    _run("pacman", "--noconfirm", "--ask=4", "-Syu")
-    _run("pacman", "--noconfirm", "--ask=4", "--needed", "-S", *sorted(deps))
+    _run("pacman", "--noconfirm", "--ask=4", "--overwrite", "*", "-Syu")
+    _run("pacman", "--noconfirm", "--ask=4", "--overwrite", "*", "--needed", "-S", *sorted(deps))
 
 
 def _sign_files(paths: set[str], key: str) -> None:
