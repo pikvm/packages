@@ -1,7 +1,7 @@
-From f7aeddef3d93124a36ee2fe1a60bdb0e22222f23 Mon Sep 17 00:00:00 2001
+From 253e4eb0988893c6daaec6a76e8ec8ba37e8b4b0 Mon Sep 17 00:00:00 2001
 From: Maxim Devaev <mdevaev@gmail.com>
 Date: Sat, 1 Nov 2025 16:43:32 +0200
-Subject: [PATCH 1007/1018] pikvm: tc358743: lanes diagnostics
+Subject: [PATCH 1011/1018] pikvm: tc358743: lanes diagnostics
 
 ---
  drivers/media/i2c/tc358743.c | 35 +++++++++++++++++++++++++++++++++++

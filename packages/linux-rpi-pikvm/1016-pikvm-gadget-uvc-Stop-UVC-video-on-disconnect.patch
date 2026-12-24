@@ -1,7 +1,7 @@
-From d157f4339faee5587049bdb72c329bc0330c0ae1 Mon Sep 17 00:00:00 2001
+From 2f7a15410814d644c303b7f0f700c674e06e9e97 Mon Sep 17 00:00:00 2001
 From: Maxim Devaev <mdevaev@gmail.com>
 Date: Sat, 4 Jul 2026 04:11:51 +0300
-Subject: [PATCH 1012/1018] pikvm: gadget: uvc: Stop UVC video on disconnect
+Subject: [PATCH 1016/1018] pikvm: gadget: uvc: Stop UVC video on disconnect
 
 When the USB cable is physically disconnected, DWC2 quickly responds with the status -ESHUTDOWN
 and causes a flood in the interrupt handler with the callback "complete" a million times per second.

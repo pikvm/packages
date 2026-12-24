@@ -1,7 +1,7 @@
-From 3595412bb0dc78f4936ca672478492b082496e97 Mon Sep 17 00:00:00 2001
+From 0e5a45a5e0f173adc4525a53fa7b142526223c93 Mon Sep 17 00:00:00 2001
 From: Maxim Devaev <mdevaev@gmail.com>
 Date: Sat, 4 Jul 2026 05:05:32 +0300
-Subject: [PATCH 1013/1018] pikvm: gadget: uvc: Fixed kernel crash on closing
+Subject: [PATCH 1017/1018] pikvm: gadget: uvc: Fixed kernel crash on closing
  /dev/videoN
 
 If uvc_v4l2_streamoff() (via ioctl VIDIOC_STREAMOFF) was not called

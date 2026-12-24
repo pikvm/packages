@@ -1,7 +1,7 @@
-From 01bde0d089699c6324dbdc8dc7395a61db8201fc Mon Sep 17 00:00:00 2001
+From 6ea263094154569e4a58a85a16abe2f3cc5c8b99 Mon Sep 17 00:00:00 2001
 From: Ivan Shapovalov <intelfx@intelfx.name>
 Date: Fri, 15 May 2026 02:43:59 +0300
-Subject: [PATCH 1011/1018] pikvm: gadget: uvc: handle ISOC-IN missed window
+Subject: [PATCH 1015/1018] pikvm: gadget: uvc: handle ISOC-IN missed window
  feedback from dwc2 correctly, do not spam logs
 
 - correctly drop buffers from queue (allow buffers to be recycled)

@@ -1,7 +1,7 @@
-From 4e8362ed6fc186843d71ac340aafbf53c2607ed3 Mon Sep 17 00:00:00 2001
+From 25aa0d3e59782642bda4c0fa09221c1d3bee8532 Mon Sep 17 00:00:00 2001
 From: Maxim Devaev <mdevaev@gmail.com>
 Date: Sat, 1 Nov 2025 16:12:13 +0200
-Subject: [PATCH 1016/1018] pikvm: hid remote wakeup support
+Subject: [PATCH 1004/1018] pikvm: hid remote wakeup support
 
 ---
  drivers/usb/dwc2/gadget.c           | 73 +++++++++++++++++++++++++++++
@@ -101,7 +101,7 @@ index e0f15354e921..2ccb621de054 100644
  
  /**
 diff --git a/drivers/usb/gadget/function/f_hid.c b/drivers/usb/gadget/function/f_hid.c
-index f271ebba31c2..77eaaffac82f 100644
+index b4154d9af887..ffafa79b78fc 100644
 --- a/drivers/usb/gadget/function/f_hid.c
 +++ b/drivers/usb/gadget/function/f_hid.c
 @@ -71,6 +71,8 @@ struct f_hidg {
@@ -113,7 +113,7 @@ index f271ebba31c2..77eaaffac82f 100644
  
  	/* recv report */
  	spinlock_t			read_spinlock;
-@@ -474,10 +476,19 @@ static ssize_t f_hidg_write(struct file *file, const char __user *buffer,
+@@ -477,10 +479,19 @@ static ssize_t f_hidg_write(struct file *file, const char __user *buffer,
  			    size_t count, loff_t *offp)
  {
  	struct f_hidg *hidg  = file->private_data;
@@ -133,7 +133,7 @@ index f271ebba31c2..77eaaffac82f 100644
  	spin_lock_irqsave(&hidg->write_spinlock, flags);
  
  	if (!hidg->req) {
-@@ -1399,6 +1410,7 @@ CONFIGFS_ATTR(f_hid_opts_, name)
+@@ -1408,6 +1419,7 @@ CONFIGFS_ATTR(f_hid_opts_, name)
  F_HID_OPT(subclass, 8, 255);
  F_HID_OPT(protocol, 8, 255);
  F_HID_OPT(no_out_endpoint, 8, 1);
@@ -141,7 +141,7 @@ index f271ebba31c2..77eaaffac82f 100644
  F_HID_OPT(report_length, 16, 65535);
  
  static ssize_t f_hid_opts_report_desc_show(struct config_item *item, char *page)
-@@ -1459,6 +1471,7 @@ static struct configfs_attribute *hid_attrs[] = {
+@@ -1468,6 +1480,7 @@ static struct configfs_attribute *hid_attrs[] = {
  	&f_hid_opts_attr_subclass,
  	&f_hid_opts_attr_protocol,
  	&f_hid_opts_attr_no_out_endpoint,
@@ -149,7 +149,7 @@ index f271ebba31c2..77eaaffac82f 100644
  	&f_hid_opts_attr_report_length,
  	&f_hid_opts_attr_report_desc,
  	&f_hid_opts_attr_dev,
-@@ -1604,6 +1617,7 @@ static struct usb_function *hidg_alloc(struct usb_function_instance *fi)
+@@ -1614,6 +1627,7 @@ static struct usb_function *hidg_alloc(struct usb_function_instance *fi)
  		}
  	}
  	hidg->use_out_ep = !opts->no_out_endpoint;

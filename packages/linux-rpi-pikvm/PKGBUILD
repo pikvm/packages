@@ -5,11 +5,11 @@
 # Contributer: Jan Alexander Steffens (heftig) <heftig@archlinux.org>
 
 pkgbase=linux-rpi
-_commit=fefecb86ee4660ce19924b2d36c61c8e5a9e883e
+_commit=73f9ff1d14b6117a23b9e089aa1481598ac8eb66
 _srcname=linux-${_commit}
 _kernelname=${pkgbase#linux}
 _regen=
-pkgver=6.12.122
+pkgver=6.12.123
 pkgrel=1
 pkgdesc='Linux'
 url="https://github.com/raspberrypi/linux"
@@ -30,25 +30,26 @@ source=("linux-$pkgver-${_commit:0:10}.tar.gz::https://github.com/raspberrypi/li
         0001-Make-proc-cpuinfo-consistent-on-arm64-and-arm.patch
         linux.preset
         archarm.diffconfig
+        0001-Make-proc-cpuinfo-consistent-on-arm64-and-arm.patch
         1000-dt-bindings-input-touchscreen-add-hynitron-cst816x-s.patch
         1001-input-add-hynitron-cst816x-series.patch
         1002-dt-overlays-input-touchscreen-add-hynitron-cst816s.patch
-        1003-pikvm-msd-inquiry-for-flash-and-cdrom.patch
-        1004-pikvm-msd-dvd-support.patch
-        1005-pikvm-gadget-msd-Remove-string-IDs.patch
-        1006-pikvm-nbd-fine-tuning.patch
-        1007-pikvm-tc358743-lanes-diagnostics.patch
-        1008-pikvm-tc358743-better-lanes-calculation.patch
-        1009-pikvm-uac-fixed-uninitialized-set_audio.patch
-        1010-pikvm-uac-optional-string-ids.patch
-        1011-pikvm-gadget-uvc-handle-ISOC-IN-missed-window-feedba.patch
-        1012-pikvm-gadget-uvc-Stop-UVC-video-on-disconnect.patch
-        1013-pikvm-gadget-uvc-Fixed-kernel-crash-on-closing-dev-v.patch
-        1014-pikvm-gadget-uvc-Remove-string-IDs.patch
-        1015-pikvm-hid-clean-set_report_buf-on-hidg-disabling.patch
-        1016-pikvm-hid-remote-wakeup-support.patch
-        1017-pikvm-gadget-hid-Optional-string-IDs.patch
-        1018-pikvm-gadget-hid-Revert-usb-gadget-f_hid-Fix-zero-le.patch
+        1003-pikvm-hid-clean-set_report_buf-on-hidg-disabling.patch
+        1004-pikvm-hid-remote-wakeup-support.patch
+        1005-pikvm-gadget-hid-Optional-string-IDs.patch
+        1006-pikvm-gadget-hid-Revert-usb-gadget-f_hid-Fix-zero-le.patch
+        1007-pikvm-msd-inquiry-for-flash-and-cdrom.patch
+        1008-pikvm-msd-dvd-support.patch
+        1009-pikvm-gadget-msd-Remove-string-IDs.patch
+        1010-pikvm-nbd-fine-tuning.patch
+        1011-pikvm-tc358743-lanes-diagnostics.patch
+        1012-pikvm-tc358743-better-lanes-calculation.patch
+        1013-pikvm-uac-fixed-uninitialized-set_audio.patch
+        1014-pikvm-uac-optional-string-ids.patch
+        1015-pikvm-gadget-uvc-handle-ISOC-IN-missed-window-feedba.patch
+        1016-pikvm-gadget-uvc-Stop-UVC-video-on-disconnect.patch
+        1017-pikvm-gadget-uvc-Fixed-kernel-crash-on-closing-dev-v.patch
+        1018-pikvm-gadget-uvc-Remove-string-IDs.patch
 )
 md5sums=("${source[@]/*/SKIP}")
 md5sums_armv7h=(SKIP)

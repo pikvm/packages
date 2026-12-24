@@ -1,7 +1,7 @@
-From 66809e3426f8ee0fc82936e3102131c4ef64739a Mon Sep 17 00:00:00 2001
+From c927d3cdce31a8faf4b0216001c21003e8f73a28 Mon Sep 17 00:00:00 2001
 From: zingodev97 <335610339+zingodev97@users.noreply.github.com>
 Date: Sat, 19 Dec 2026 09:09:19 +0000
-Subject: [PATCH 1010/1018] pikvm: uac: optional string ids
+Subject: [PATCH 1014/1018] pikvm: uac: optional string ids
 
 All the *_name attributes are empty by default, so the function has
 no string IDs unless a name is set via configfs. A string is attached
@@ -14,7 +14,7 @@ function_name.
  1 file changed, 83 insertions(+), 53 deletions(-)
 
 diff --git a/drivers/usb/gadget/function/f_uac2.c b/drivers/usb/gadget/function/f_uac2.c
-index e45db4444c49..d08f1155325a 100644
+index d68204253ced..bed8a2b77d89 100644
 --- a/drivers/usb/gadget/function/f_uac2.c
 +++ b/drivers/usb/gadget/function/f_uac2.c
 @@ -131,6 +131,68 @@ static struct usb_gadget_strings *fn_strings[] = {

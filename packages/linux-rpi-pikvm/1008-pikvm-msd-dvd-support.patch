@@ -1,7 +1,7 @@
-From 44706ec3ff911adc4641ad7ae2dc7e7fd949a704 Mon Sep 17 00:00:00 2001
+From 8818bc83ea8f258448615a1944cd7fea504c28c6 Mon Sep 17 00:00:00 2001
 From: Maxim Devaev <mdevaev@gmail.com>
 Date: Sat, 1 Nov 2025 16:16:19 +0200
-Subject: [PATCH 1004/1018] pikvm: msd: dvd support
+Subject: [PATCH 1008/1018] pikvm: msd: dvd support
 
 ---
  drivers/usb/gadget/function/f_mass_storage.c | 376 ++++++++++++++++++-

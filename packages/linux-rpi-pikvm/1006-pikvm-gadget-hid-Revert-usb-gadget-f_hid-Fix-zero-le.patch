@@ -1,7 +1,7 @@
-From d17f822ae5f370886473f309d1c1eb6a3a5be118 Mon Sep 17 00:00:00 2001
+From 66c811a0d2c09d7ba97ab8903c0220d0caa1f1d0 Mon Sep 17 00:00:00 2001
 From: Maxim Devaev <mdevaev@gmail.com>
 Date: Sat, 17 Oct 2026 11:11:07 +0300
-Subject: [PATCH 1018/1018] pikvm: gadget: hid: Revert "usb: gadget: f_hid: Fix
+Subject: [PATCH 1006/1018] pikvm: gadget: hid: Revert "usb: gadget: f_hid: Fix
  zero length packet transfer"
 
 This reverts commit fd6820af0ac9cd197a918e07b490a654e41fc351.
@@ -15,10 +15,10 @@ Link: https://github.com/pikvm/pikvm/issues/1706
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/usb/gadget/function/f_hid.c b/drivers/usb/gadget/function/f_hid.c
-index 4206e82f4d92..014033ceccd4 100644
+index 2856dd21b133..2a3a6e1c64cc 100644
 --- a/drivers/usb/gadget/function/f_hid.c
 +++ b/drivers/usb/gadget/function/f_hid.c
-@@ -546,7 +546,7 @@ static ssize_t f_hidg_write(struct file *file, const char __user *buffer,
+@@ -549,7 +549,7 @@ static ssize_t f_hidg_write(struct file *file, const char __user *buffer,
  	}
  
  	req->status   = 0;
@@ -27,7 +27,7 @@ index 4206e82f4d92..014033ceccd4 100644
  	req->length   = count;
  	req->complete = f_hidg_req_complete;
  	req->context  = hidg;
-@@ -1002,7 +1002,7 @@ static int hidg_setup(struct usb_function *f,
+@@ -1012,7 +1012,7 @@ static int hidg_setup(struct usb_function *f,
  	return -EOPNOTSUPP;
  
  respond:

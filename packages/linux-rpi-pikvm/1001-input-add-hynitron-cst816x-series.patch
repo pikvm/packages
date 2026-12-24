@@ -1,4 +1,4 @@
-From be9e88181de50dc4669c1889a60d95c53fcd2b78 Mon Sep 17 00:00:00 2001
+From 6e502d74d2d779d2aa7ba01257c642d51755ade1 Mon Sep 17 00:00:00 2001
 From: Oleh Kuzhylnyi <kuzhylol@gmail.com>
 Date: Sun, 21 Sep 2025 14:59:39 +0200
 Subject: [PATCH 1001/1018] input: add hynitron cst816x series

@@ -1,4 +1,4 @@
-From 42efd698337d9ecb73d7ba847d73acf83719ec31 Mon Sep 17 00:00:00 2001
+From 99bc790274ea92f5c29d6f793761adf6c524115b Mon Sep 17 00:00:00 2001
 From: Maxim Devaev <mdevaev@gmail.com>
 Date: Sat, 1 Nov 2025 18:05:12 +0200
 Subject: [PATCH 1002/1018] dt-overlays: input: touchscreen: add hynitron

@@ -1,7 +1,7 @@
-From e7a5d58fd578188288fde8c279fc14263c9a706e Mon Sep 17 00:00:00 2001
+From 682a6a18641e83cadd8e1e96240e593b24ff2a3e Mon Sep 17 00:00:00 2001
 From: Maxim Devaev <mdevaev@gmail.com>
 Date: Sat, 1 Nov 2025 16:35:23 +0200
-Subject: [PATCH 1008/1018] pikvm: tc358743: better lanes calculation
+Subject: [PATCH 1012/1018] pikvm: tc358743: better lanes calculation
 
 ---
  drivers/media/i2c/tc358743.c | 13 +++++++++++--

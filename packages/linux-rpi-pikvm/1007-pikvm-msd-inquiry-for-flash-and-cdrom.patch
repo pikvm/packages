@@ -1,7 +1,7 @@
-From 3409be8479426a36017cdc1396c4b330f3b2b4e4 Mon Sep 17 00:00:00 2001
+From 11517bd97557bdcdf94dddd51c4439522d1fb408 Mon Sep 17 00:00:00 2001
 From: Maxim Devaev <mdevaev@gmail.com>
 Date: Sat, 1 Nov 2025 16:24:34 +0200
-Subject: [PATCH 1003/1018] pikvm: msd: inquiry for flash and cdrom
+Subject: [PATCH 1007/1018] pikvm: msd: inquiry for flash and cdrom
 
 ---
  drivers/usb/gadget/function/f_mass_storage.c | 21 +++++++++-

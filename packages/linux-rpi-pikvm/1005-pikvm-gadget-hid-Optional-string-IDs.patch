@@ -1,7 +1,7 @@
-From 18b3e91093d6a72f5af49d59701e06ee28eccc0f Mon Sep 17 00:00:00 2001
+From df40b465cee4cabc70ce550d34aebf77c0346e3f Mon Sep 17 00:00:00 2001
 From: zingodev97 <335610339+zingodev97@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 03:02:28 +0000
-Subject: [PATCH 1017/1018] pikvm: gadget: hid: Optional string IDs
+Subject: [PATCH 1005/1018] pikvm: gadget: hid: Optional string IDs
 
 The string of the hid interface is optional now instead of removed.
 There is a new function_name attribute in configfs, empty by default.
@@ -13,7 +13,7 @@ the function has no string IDs, the same as before.
  2 files changed, 63 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/usb/gadget/function/f_hid.c b/drivers/usb/gadget/function/f_hid.c
-index 77eaaffac82f..ea06a75c608c 100644
+index ffafa79b78fc..2856dd21b133 100644
 --- a/drivers/usb/gadget/function/f_hid.c
 +++ b/drivers/usb/gadget/function/f_hid.c
 @@ -73,6 +73,8 @@ struct f_hidg {
@@ -25,7 +25,7 @@ index 77eaaffac82f..ea06a75c608c 100644
  
  	/* recv report */
  	spinlock_t			read_spinlock;
-@@ -308,7 +310,7 @@ static struct usb_descriptor_header *hidg_fs_descriptors_ssreport[] = {
+@@ -311,7 +313,7 @@ static struct usb_descriptor_header *hidg_fs_descriptors_ssreport[] = {
  #define CT_FUNC_HID_IDX	0
  
  static struct usb_string ct_func_string_defs[] = {
@@ -34,7 +34,7 @@ index 77eaaffac82f..ea06a75c608c 100644
  	{},			/* end of list */
  };
  
-@@ -1208,14 +1210,24 @@ static int hidg_bind(struct usb_configuration *c, struct usb_function *f)
+@@ -1217,14 +1219,24 @@ static int hidg_bind(struct usb_configuration *c, struct usb_function *f)
  	hidg->get_req->context = hidg;
  	hidg->get_report_returned = true;
  
@@ -66,7 +66,7 @@ index 77eaaffac82f..ea06a75c608c 100644
  
  	/* allocate instance-specific interface IDs, and patch descriptors */
  	status = usb_interface_id(c, f);
-@@ -1458,6 +1470,45 @@ end:
+@@ -1467,6 +1479,45 @@ static ssize_t f_hid_opts_report_desc_store(struct config_item *item,
  
  CONFIGFS_ATTR(f_hid_opts_, report_desc);
  
@@ -112,7 +112,7 @@ index 77eaaffac82f..ea06a75c608c 100644
  static ssize_t f_hid_opts_dev_show(struct config_item *item, char *page)
  {
  	struct f_hid_opts *opts = to_f_hid_opts(item);
-@@ -1474,6 +1525,7 @@ static struct configfs_attribute *hid_attrs[] = {
+@@ -1483,6 +1534,7 @@ static struct configfs_attribute *hid_attrs[] = {
  	&f_hid_opts_attr_wakeup_on_write,
  	&f_hid_opts_attr_report_length,
  	&f_hid_opts_attr_report_desc,
@@ -120,7 +120,7 @@ index 77eaaffac82f..ea06a75c608c 100644
  	&f_hid_opts_attr_dev,
  	NULL,
  };
-@@ -1618,6 +1670,8 @@ static struct usb_function *hidg_alloc(struct usb_function_instance *fi)
+@@ -1628,6 +1680,8 @@ static struct usb_function *hidg_alloc(struct usb_function_instance *fi)
  	}
  	hidg->use_out_ep = !opts->no_out_endpoint;
  	hidg->wakeup_on_write = opts->wakeup_on_write;

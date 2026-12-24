@@ -1,4 +1,4 @@
-From a1def0b0428907e008834c4127364834a568cb7a Mon Sep 17 00:00:00 2001
+From 950e252ebcf34269eebe1672bc0bdbaebcf17043 Mon Sep 17 00:00:00 2001
 From: Oleh Kuzhylnyi <kuzhylol@gmail.com>
 Date: Sun, 21 Sep 2025 14:59:38 +0200
 Subject: [PATCH 1000/1018] dt-bindings: input: touchscreen: add hynitron
